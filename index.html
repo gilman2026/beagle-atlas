@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#103e3e">
+  <title>The Beagle Atlas · Follow Charles Darwin, 1831–1836</title>
+  <meta name="description" content="Sail with the Beagle and follow Charles Darwin ashore in an illustrated, interactive atlas of the voyage, 1831–1836.">
+  <link rel="stylesheet" href="assets/leaflet.css">
+  <link rel="stylesheet" href="atlas.css">
+  <script defer src="assets/leaflet.js"></script>
+  <script defer src="assets/coastlines.js"></script>
+  <script defer src="assets/ship-fixes.js"></script>
+  <script defer src="assets/sailing.js"></script>
+  <script defer src="voyage.js"></script>
+  <script defer src="chapters.js"></script>
+  <script defer src="journeys.js"></script>
+  <script defer src="atlas.js"></script>
+</head>
+<body>
+  <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="brig" viewBox="0 0 48 48">
+      <path d="M4 34Q24 38 44 31L37 40H12ZM22 4V35M32 10V34M12 16V34" fill="currentColor" stroke="currentColor" stroke-width="1.5"/>
+      <path fill="currentColor" d="M20 8L11 19H20ZM20 21H13L8 31H20ZM24 8L30 18H24ZM24 20H31L29 32H24ZM34 15L43 29L34 31ZM4 30L11 21L10 30ZM22 4H34L30 6L34 8H22Z"/>
+      <path d="M3 43Q10 40 17 43T31 43T45 43" fill="none" stroke="currentColor" stroke-width="1.5"/>
+    </symbol>
+  </svg>
+  <a class="skip" href="#entry">Skip to the story</a>
+  <header>
+    <a class="brand" href="#world" aria-label="The Beagle Atlas, world voyage"><svg aria-hidden="true"><use href="#brig"/></svg><span>The Beagle Atlas<small>CHARLES DARWIN &nbsp; / &nbsp; 1831–1836</small></span></a>
+    <nav aria-label="Explore">
+      <button id="world">World voyage</button>
+      <button data-open="contents">Chapters <span aria-hidden="true">⌄</span></button>
+      <button data-open="gallery">Gallery</button>
+      <button data-open="about">Sources</button>
+    </nav>
+  </header>
+  <main>
+    <section class="explorer" aria-label="Journey map">
+      <div class="frame">
+        <div id="map" aria-label="Interactive map. Double-click or pinch to zoom. Drag to pan."></div>
+        <div class="map-top">
+          <button data-open="places" class="find" aria-label="Search places and browse stops"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="6.5"/><path d="M15 15L21 21"/></svg>Find a place</button>
+          <div class="layers" role="group" aria-label="Map style">
+            <button data-layer="chart" aria-pressed="true">Chart</button><button data-layer="satellite" aria-pressed="false">Satellite</button>
+          </div>
+        </div>
+        <div class="map-buttons">
+          <button id="fit" title="Fit this journey" aria-label="Fit this journey">⛶</button>
+          <button id="zoom-in" aria-label="Zoom in">+</button><button id="zoom-out" aria-label="Zoom out">−</button>
+        </div>
+        <div class="key"><button class="route-note" data-open="about">Reconstructed routes</button><span>Beagle</span><span>Darwin ashore &amp; in boats</span><button id="solo" aria-pressed="false" title="Hide other routes while following the timeline">This leg only</button></div>
+        <div id="notice" role="status" hidden></div>
+        <div id="detail-note" hidden>Enlarged imagery · no additional resolution</div>
+      </div>
+      <section id="timeline" aria-label="Journey timeline">
+        <div class="time-head"><button id="play" aria-label="Play journey" title="Play journey">▶</button>
+          <div><strong id="time-title"></strong><span id="time-note"></span></div>
+          <output for="range" id="date"></output>
+        </div>
+        <input type="range" id="range" min="0" step="1" aria-label="Journey progress">
+        <div id="ticks" aria-hidden="true"></div>
+      </section>
+    </section>
+    <aside aria-label="Field journal">
+      <button id="chapter-title" data-open="contents"></button>
+      <div class="paper">
+        <button id="picture" title="Enlarge illustration"><img id="plate" alt=""><span aria-hidden="true">⤢</span></button>
+        <button id="caption"></button>
+        <div id="strip" aria-label="Images and maps for this stop"></div>
+        <div id="context" hidden></div>
+        <article id="entry" tabindex="-1"></article>
+      </div>
+      <div class="paging"><button id="prev" aria-label="Previous stop">←</button><button id="counter" data-open="places"></button><button id="next">Next stop →</button></div>
+    </aside>
+  </main>
+  <section class="discover">
+    <div class="section-title"><div><p class="kicker">Beyond the ship</p><h2>Follow Darwin ashore</h2></div><button data-open="contents">All chapters →</button></div>
+    <div id="features"></div>
+  </section>
+  <footer><span>Independent reading companion · Folio Society edition, 1977</span><button data-open="about">How the routes were drawn ↗</button></footer>
+  <dialog id="contents"><div class="dialog-head"><h2>Explore by chapter</h2><button data-close aria-label="Close">×</button></div>
+    <p>David Stanbury’s Folio Society edition · 1977</p><div id="chapter-list"></div></dialog>
+  <dialog id="places"><div class="dialog-head"><h2>Find a place</h2><button data-close aria-label="Close">×</button></div>
+    <div class="filters"><input type="search" id="search" autofocus aria-label="Search all places" placeholder="Try Wulaia, Galápagos, or a year…">
+    <select id="filter" aria-label="Stop type"><option value="">All stops</option><option value="anchor">Anchorages</option><option value="camp">Shore camps</option><option value="observed">Visits &amp; passages</option><option value="port">Ports &amp; islands</option></select></div>
+    <p id="results" role="status"></p><div id="place-list"></div></dialog>
+  <dialog id="gallery"><div class="dialog-head"><h2>Illustrated archive</h2><button data-close aria-label="Close">×</button></div>
+    <p>Open a plate to see the full image, its maker and its source.</p><div id="collection"></div></dialog>
+  <dialog id="viewer"><div class="dialog-head"><h2 id="art-name"></h2><button data-close aria-label="Close">×</button></div>
+    <div class="art-stage">
+      <div id="art-window" tabindex="0" aria-label="Illustration. Scroll to zoom, drag to pan, double-click to enlarge."><img id="large-art" alt="" draggable="false"></div>
+      <button id="art-prev" aria-label="Previous illustration">‹</button><button id="art-next" aria-label="Next illustration">›</button>
+    </div>
+    <div class="film"><span id="art-count" role="status"></span><div id="filmstrip" role="group" aria-label="Choose an illustration"></div></div>
+    <div class="magnify"><button id="shrink" aria-label="Zoom out of illustration">−</button><button id="art-fit" title="Fit illustration">Fit</button><button id="enlarge" aria-label="Zoom into illustration">+</button><span>Drag to pan · scroll or pinch to zoom</span></div>
+    <strong id="artist"></strong> <span id="art-rights"></span><a id="license" target="_blank" rel="noopener" hidden></a><p id="description"></p>
+    <a id="original" target="_blank" rel="noopener">Open source ↗</a></dialog>
+  <dialog id="map-credits"><div class="dialog-head"><h2>Map credits</h2><button data-close aria-label="Close">×</button></div>
+    <p>The base chart uses public-domain <a href="https://www.naturalearthdata.com/">Natural Earth</a> data. Interactive maps use <a href="https://leafletjs.com/">Leaflet</a>. Online layers are powered by <a href="https://www.esri.com/">Esri</a>.</p>
+    <h3><a href="https://www.arcgis.com/home/item.html?id=30e5fe3149c34df1ba922e6f5bbf808f">World Topographic Map</a></h3>
+    <p>Esri, HERE, Garmin, Intermap, increment P Corp., GEBCO, USGS, FAO, NPS, NRCAN, GeoBase, IGN, Kadaster NL, Ordnance Survey, Esri Japan, METI, Esri China (Hong Kong), <a href="https://www.openstreetmap.org/copyright">© OpenStreetMap contributors</a>, and the GIS User Community.</p>
+    <h3><a href="https://www.arcgis.com/home/item.html?id=10df2279f9684e4a9f6a7f08febac2a9">World Imagery</a></h3>
+    <p>Esri, Vantor, Earthstar Geographics, and the GIS User Community.</p>
+  </dialog>
+  <dialog id="about"><div class="dialog-head"><h2>Reading the evidence</h2><button data-close aria-label="Close">×</button></div>
+    <p>This independent, noncommercial atlas was built with AI assistance. It is not affiliated with the Folio Society or Darwin Online. <a href="https://github.com/gilman2026/beagle-atlas/issues">Suggest a correction</a> with a date, place or source.</p>
+    <p><strong>The lines are reconstructions, not recorded tracks.</strong> A diary may name a cove without telling us exactly where the boat landed. Open the evidence at each stop to see what is known. Some dates are reading cues rather than documented arrivals.</p>
+    <h3>Two journeys, one expedition</h3>
+    <p>Play follows the main stops with time to read at each one. It skips idle days when tracing passages. Drag the slider to look up a particular day, or expand “Along the way” for shorter visits within a stop.</p>
+    <p>The world clock follows HMS Beagle. The chapters follow selected events, including Darwin’s journeys by horse, on foot and in small boats. Chapter 11 follows the survivors of a different ship, HMS Challenger. Chapter page numbers refer to David Stanbury’s 1977 Folio Society edition.</p>
+    <p>Arrows follow the journey. The stronger line marks the selected passage. The ship follows a smoothed reconstruction based on <a href="https://darwin-online.org.uk/content/contentblock?basepage=1&amp;itemID=A575&amp;viewtype=text">Darwin Online’s itinerary</a> and selected survey positions. We omit local zigzags, estimate progress between calls and hold at ports. Marine paths are checked against <a href="https://www.soest.hawaii.edu/pwessel/gshhg/">GSHHG full-resolution shorelines</a>. Modern imagery and small islands can differ. A town pin is not a berth. Mileage is estimated from the reconstructed path, not the log. These are not navigation charts.</p>
+    <p>Dotted paths connect landmarks, not exact tracks. Chapter sliders progress through mapped stops, not equal days. The Santa Cruz line uses the generalized modern river and <a href="https://whalesite.org/RV/TIERRA/MAPS/STACRUZ.htm">survey landmarks</a>. Other walking and riding paths are estimates. Unlocated nights are described without invented pins.</p>
+    <h3>Inside the archive</h3>
+    <p>Each stop includes a historical map, from harbor plans to regional atlas sheets. Survey and publication dates may differ. The Galápagos, Chilean and Cocos charts record work by FitzRoy and the Beagle’s officers.</p>
+    <p>Compare <a href="https://whalesite.org/RV/TIERRA/TEXTS/DIARY.htm">Darwin’s diary</a> with <a href="https://darwin-online.org.uk/content/contentblock?basepage=1&amp;itemID=F10.2&amp;viewtype=text">FitzRoy’s illustrated Narrative</a>. Both reflect the colonial perspective of British visitors, not the voices of the communities they encountered.</p>
+    <p>Browse <a href="https://cudl.lib.cam.ac.uk/view/MS-ADD-07984/2">Martens’s original sketchbook</a> and <a href="https://cudl.lib.cam.ac.uk/view/MS-DAR-00236/317">Darwin’s specimen notebooks</a> at Cambridge University Library.</p>
+    <p>Open an image for its source and reuse terms. The voyage plates come from the <a href="https://archive.org/details/narrativeofsurve02fitz">University of Toronto</a> and the fossil plates from the <a href="https://archive.org/details/NHM_UK_L_3967751001">Natural History Museum Library, London</a>. Scans have been rotated, cropped or resized for viewing. The atlas’s code license does not cover third-party images.</p>
+    <p>GitHub Pages hosts this site. Zooming into the chart or choosing Satellite sends requests for the visible map area to Esri. The atlas does not request your location. <button data-open="map-credits">Map credits ↗</button></p>
+  </dialog>
+  <noscript>Enable JavaScript to explore the interactive atlas.</noscript>
+</body>
+</html>

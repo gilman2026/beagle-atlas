@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="730" viewBox="0 0 1200 730" font-family="Georgia,serif" fill="#123e3e">
+    <rect width="1200" height="730" fill="#9bc8c5"/><path d="M723.99,259.45L744.46,294.72L829.81,359.18L865.87,401.09L841.74,416.45L788.12,440.34L762.77,458.16L737.70,469.16L672.63,472.20L643.80,480.73L608.30,467.26L597.69,442.05L594.78,412.47L582.20,386.49L607.83,351.22L644.74,270.26L676.85,243.52L683.89,260.96L692.34,270.26L704.83,270.26L723.99,259.45Z" stroke="#487778" fill="#efe3bf" stroke-width="2"/>
+    <pattern id="grid" width="120" height="120" patternUnits="userSpaceOnUse"><path d="M0 120V0H120" fill="none" stroke="#234545" opacity=".28"/></pattern>
+    <rect width="1200" height="730" fill="url(#grid)"/><rect x="22" y="22" width="1156" height="686" fill="none" stroke="#254445" stroke-width="2"/>
+    <path d="M1110 72l-14 55 14-12 14 12z"/><text x="1110" y="65" text-anchor="middle" font-size="23">N</text>
+    <circle cx="600" cy="365" r="10" fill="#a43c20" stroke="#fffbea" stroke-width="3"/>
+    <text x="600" y="345" text-anchor="middle" font-size="40" paint-order="stroke" stroke="#fffbea" stroke-width="6">Ascension Island</text><circle cx="738.4615384615396" cy="411.59945993564634" r="6" fill="#a43c20" stroke="#fffbea" stroke-width="3"/>
+    <text x="738.4615384615396" y="391.59945993564634" text-anchor="middle" font-size="26" paint-order="stroke" stroke="#fffbea" stroke-width="6">Green Mountain</text><text x="56" y="670" font-size="22">BEAGLE ATLAS   /   MODERN COASTLINE   ·   NATURAL EARTH</text>
+    <path d="M874 656v10h240v-10" fill="none" stroke="#123e3e" stroke-width="3"/><text x="994" y="648" text-anchor="middle" font-size="22">≈ 11 km</text></svg>

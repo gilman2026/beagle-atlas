@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="730" viewBox="0 0 1200 730" font-family="Georgia,serif" fill="#123e3e">
+    <rect width="1200" height="730" fill="#9bc8c5"/><path d="M584.18,424.20L590.06,430.13L567.40,439.49L553.67,422.48L546.95,394.70L545.20,371.29L551.61,371.29L551.61,380.65L552.98,388.46L558.02,403.91L554.35,414.36L558.93,424.51L569.69,429.42L584.18,424.20ZM620.81,441.68L611.57,437.77L609.06,434.81L607.99,429.66L618.82,429.04L627.21,424.51L632.40,416.32L633.93,405.08L638.50,416.32L637.67,427.32L631.79,436.45L620.81,441.68Z" stroke="#487778" fill="#efe3bf" stroke-width="2"/>
+    <pattern id="grid" width="120" height="120" patternUnits="userSpaceOnUse"><path d="M0 120V0H120" fill="none" stroke="#234545" opacity=".28"/></pattern>
+    <rect width="1200" height="730" fill="url(#grid)"/><rect x="22" y="22" width="1156" height="686" fill="none" stroke="#254445" stroke-width="2"/>
+    <path d="M1110 72l-14 55 14-12 14 12z"/><text x="1110" y="65" text-anchor="middle" font-size="23">N</text>
+    <circle cx="600" cy="365" r="10" fill="#a43c20" stroke="#fffbea" stroke-width="3"/>
+    <text x="600" y="345" text-anchor="middle" font-size="40" paint-order="stroke" stroke="#fffbea" stroke-width="6">South Keeling</text><circle cx="543.7499999999978" cy="86.92674904599568" r="6" fill="#a43c20" stroke="#fffbea" stroke-width="3"/>
+    <text x="543.7499999999978" y="66.92674904599568" text-anchor="middle" font-size="26" paint-order="stroke" stroke="#fffbea" stroke-width="6">North Keeling</text><text x="56" y="670" font-size="22">BEAGLE ATLAS   /   MODERN COASTLINE   ·   NATURAL EARTH</text>
+    <path d="M874 656v10h240v-10" fill="none" stroke="#123e3e" stroke-width="3"/><text x="994" y="648" text-anchor="middle" font-size="22">≈ 28 km</text></svg>
